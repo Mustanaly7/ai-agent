@@ -16,6 +16,9 @@ class Tool:
     description: str
     args: type[BaseModel]
     execute: Callable[[BaseModel], str]
+    # Must a person say yes before it runs? True or False, or a function that
+    # decides from the arguments, for a tool that is only sometimes risky.
+    needs_approval: bool | Callable[[BaseModel], bool] = False
 
     # What the model sees: the name, the description and the schema, never the code.
     def definition(self) -> dict:
